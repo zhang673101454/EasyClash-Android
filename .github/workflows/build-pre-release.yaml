@@ -63,9 +63,10 @@ jobs:
             echo key.password="$SIGNING_KEY_PASSWORD" >> signing.properties
           else
             echo "No signing secrets configured; generating a debug keystore for this build"
+            rm -f release.keystore
             keytool -genkeypair -v -keystore release.keystore -storepass android -keypass android \
               -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
-              -dname "CN=Android Debug,O=Android,C=US" >/dev/null 2>&1
+              -dname "CN=Android Debug,O=Android,C=US"
             echo keystore.password=android > signing.properties
             echo key.alias=androiddebugkey >> signing.properties
             echo key.password=android >> signing.properties
