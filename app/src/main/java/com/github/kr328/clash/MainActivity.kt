@@ -42,11 +42,6 @@ class MainActivity : BaseActivity<MainDesign>() {
     private val reloadLock = Semaphore(10)
 
     override suspend fun main() {
-        // 精简节点偏好（覆盖旧安装残留）
-        uiStore.proxyLine = 1
-        uiStore.proxySort = ProxySort.Delay
-        uiStore.proxyExcludeNotSelectable = true
-
         val design = MainDesign(this)
         setContentDesign(design)
         design.fetchStatus()

@@ -5,7 +5,6 @@ import android.view.View
 import android.widget.Toast
 import androidx.viewpager2.widget.ViewPager2
 import com.github.kr328.clash.core.model.Proxy
-import com.github.kr328.clash.core.model.ProxySort
 import com.github.kr328.clash.core.model.TunnelState
 import com.github.kr328.clash.design.adapter.ProxyAdapter
 import com.github.kr328.clash.design.adapter.ProxyPageAdapter
@@ -75,11 +74,6 @@ class ProxyDesign(
     }
 
     init {
-        // 强制精简默认，覆盖旧版本地偏好
-        uiStore.proxyLine = 1
-        uiStore.proxySort = ProxySort.Delay
-        uiStore.proxyExcludeNotSelectable = true
-
         binding.self = this
 
         binding.urlTestFloatView.visibility = View.GONE

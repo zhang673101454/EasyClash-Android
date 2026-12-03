@@ -131,6 +131,11 @@ class TunService : VpnService(), CoroutineScope by CoroutineScope(Dispatchers.De
             }
 
             // Route
+            // Block IPv6 when disabled: route ::/0 into the tun so traffic cannot
+            // bypass the VPN through the underlying IPv6 network.
+            if (!store.allowIpv6) {
+                addRoute(NET_ANY6, 0)
+            }
             if (store.bypassPrivateNetwork) {
                 resources.getStringArray(R.array.bypass_private_route).map(::parseCIDR).forEach {
                     addRoute(it.ip, it.prefix)

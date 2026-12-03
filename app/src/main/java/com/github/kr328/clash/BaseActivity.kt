@@ -14,6 +14,7 @@ import com.github.kr328.clash.common.compat.isLightStatusBarsCompat
 import com.github.kr328.clash.common.compat.isSystemBarsTranslucentCompat
 import com.github.kr328.clash.core.bridge.ClashException
 import com.github.kr328.clash.design.Design
+import com.github.kr328.clash.design.model.DarkMode
 import com.github.kr328.clash.design.store.UiStore
 import com.github.kr328.clash.design.ui.DayNight
 import com.github.kr328.clash.design.util.resolveThemedBoolean
@@ -188,8 +189,14 @@ abstract class BaseActivity<D : Design<*>> : AppCompatActivity(),
     }
 
     private fun queryDayNight(config: Configuration = resources.configuration): DayNight {
-        // EasyClash：固定浅色，无设置入口
-        return DayNight.Day
+        return when (uiStore.darkMode) {
+            DarkMode.ForceLight -> DayNight.Day
+            DarkMode.ForceDark -> DayNight.Night
+            DarkMode.Auto -> {
+                val night = config.uiMode and Configuration.UI_MODE_NIGHT_MASK
+                if (night == Configuration.UI_MODE_NIGHT_YES) DayNight.Night else DayNight.Day
+            }
+        }
     }
 
     private fun applyDayNight(config: Configuration = resources.configuration) {

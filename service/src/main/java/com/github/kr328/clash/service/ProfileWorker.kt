@@ -170,7 +170,8 @@ class ProfileWorker : BaseService() {
     }
 
     private fun completed(uuid: UUID, name: String) {
-        val id = UndefinedIds.next()
+        // 固定 ID：新结果覆盖旧结果，避免通知栏堆叠多条。
+        val id = RESULT_ID
 
         val notification = resultBuilder(id, uuid)
             .setContentTitle(getString(R.string.update_successfully))
@@ -184,7 +185,8 @@ class ProfileWorker : BaseService() {
     }
 
     private fun failed(uuid: UUID, name: String, reason: String) {
-        val id = UndefinedIds.next()
+        // 固定 ID：只保留最新一条失败，成功时由 completed() 覆盖清除。
+        val id = RESULT_ID
 
         val content = getString(R.string.format_update_failure, name, reason)
 
@@ -204,6 +206,7 @@ class ProfileWorker : BaseService() {
         private const val SERVICE_CHANNEL = "profile_service_channel"
         private const val STATUS_CHANNEL = "profile_status_channel"
         private const val RESULT_CHANNEL = "profile_result_channel"
+        private const val RESULT_ID = 0x14000101
     }
 
     override fun onBind(intent: Intent?): IBinder {
